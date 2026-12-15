@@ -1,5 +1,6 @@
 package io.github.nbcss.higherlogisticspatch.mixin;
 
+import io.github.nbcss.higherlogisticspatch.ClientConfig;
 import com.simibubi.create.content.logistics.BigItemStack;
 import com.simibubi.create.content.logistics.packager.InventorySummary;
 import com.simibubi.create.content.logistics.stockTicker.CraftableBigItemStack;
@@ -30,6 +31,7 @@ public class StockKeeperRequestScreenMixin {
     private void hlp$fastResolveIngredientAmounts(
             List<List<BigItemStack>> validIngredients,
             CallbackInfoReturnable<List<List<BigItemStack>>> cir) {
+        if (!ClientConfig.fastIngredientResolve()) return;
         int n = validIngredients.size();
         int[] ptr = new int[n];
         int[][] pulled = new int[n][];
@@ -91,6 +93,7 @@ public class StockKeeperRequestScreenMixin {
             CraftableBigItemStack cbis, InventorySummary summary,
             Function<ItemStack, Integer> countModifier, int newTypeLimit,
             CallbackInfoReturnable<Pair<Integer, List<List<BigItemStack>>>> cir) {
+        if (!ClientConfig.maxCraftableOverflow()) return;
         Pair<Integer, List<List<BigItemStack>>> ret = cir.getReturnValue();
         List<List<BigItemStack>> resolved = ret.getSecond();
         if (resolved.isEmpty()) return;   // no ingredients

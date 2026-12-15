@@ -1,5 +1,6 @@
 package io.github.nbcss.higherlogisticspatch.mixin;
 
+import io.github.nbcss.higherlogisticspatch.ServerConfig;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -37,7 +38,7 @@ public abstract class LogisticsManagerMixin {
             + "getAllPresent(Ljava/util/UUID;Z)Ljava/util/Collection;"))
     private static Collection<LogisticallyLinkedBehaviour> hlp$stampCoverage(
             Collection<LogisticallyLinkedBehaviour> links, UUID network, @Local InventorySummary summary) {
-        ((SummaryAvailability) summary).hlp$setAvailability(LinkCoverage.snapshot(network, links));
+        if (ServerConfig.storageReload()) ((SummaryAvailability) summary).hlp$setAvailability(LinkCoverage.snapshot(network, links));
         return links;
     }
 
@@ -48,7 +49,8 @@ public abstract class LogisticsManagerMixin {
     private static void hlp$openLedger(java.util.UUID freqId, PackageOrderWithCrafts order,
                                        IdentifiedInventory ignoredHandler, String address,
                                        CallbackInfoReturnable<?> cir) {
-        hlp$ledger.set(new IdentityHashMap<>());
+        // A null ledger leaves processRequest uncapped
+        hlp$ledger.set(ServerConfig.multiPackagerOrders() ? new IdentityHashMap<>() : null);
     }
 
     @Inject(method = "findPackagersForRequest", at = @At("RETURN"))

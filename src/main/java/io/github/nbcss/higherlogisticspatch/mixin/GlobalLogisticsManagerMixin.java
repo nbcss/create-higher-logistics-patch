@@ -1,5 +1,6 @@
 package io.github.nbcss.higherlogisticspatch.mixin;
 
+import io.github.nbcss.higherlogisticspatch.ServerConfig;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.simibubi.create.Create;
@@ -19,7 +20,8 @@ public abstract class GlobalLogisticsManagerMixin {
     @ModifyReturnValue(method = "getUnloadedLinkCount", at = @At("RETURN"))
     private int hlp$includeMissingLinks(int original, UUID network) {
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
-        if (server == null || !server.isSameThread() || !Create.LOGISTICS.logisticsNetworks.containsKey(network))
+        if (!ServerConfig.storageReload() || server == null || !server.isSameThread()
+                || !Create.LOGISTICS.logisticsNetworks.containsKey(network))
             return original;
         return Math.max(original, LinkCoverage.missingCount(server, network));
     }

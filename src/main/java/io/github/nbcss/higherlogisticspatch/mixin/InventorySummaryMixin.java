@@ -1,5 +1,6 @@
 package io.github.nbcss.higherlogisticspatch.mixin;
 
+import io.github.nbcss.higherlogisticspatch.ServerConfig;
 import com.simibubi.create.content.logistics.packager.InventorySummary;
 import io.github.nbcss.higherlogisticspatch.api.NetworkAvailability;
 import io.github.nbcss.higherlogisticspatch.helper.SummaryAvailability;
@@ -36,6 +37,6 @@ public class InventorySummaryMixin implements SummaryAvailability {
         index = 0
     )
     private ItemStack hlp$copyStackBeforeStore(ItemStack stack) {
-        return stack.copyWithCount(1);
+        return ServerConfig.summaryStackCopy() ? stack.copyWithCount(1) : stack;
     }
 }

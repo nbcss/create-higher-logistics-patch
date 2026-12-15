@@ -33,9 +33,19 @@ public final class LinkCoverage {
     public static NetworkAvailability snapshot(UUID network, Collection<LogisticallyLinkedBehaviour> links) {
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         if (server == null || !server.isSameThread()) return NetworkAvailability.UNKNOWN;
-        Set<GlobalPos> missing = missingLinks(server, network, links);
+        return of(missingLinks(server, network, links));
+    }
+
+    private static NetworkAvailability of(Collection<GlobalPos> missing) {
         if (missing.isEmpty()) return NetworkAvailability.COMPLETE;
         return new NetworkAvailability(false, missing.stream().sorted(POSITION_ORDER).toList());
+    }
+
+    public static NetworkAvailability unloaded(UUID network) {
+        LogisticsNetwork registry = Create.LOGISTICS.logisticsNetworks.get(network);
+        if (registry == null || registry.totalLinks.size() == registry.loadedLinks.size())
+            return NetworkAvailability.COMPLETE;
+        return of(registry.totalLinks.stream().filter(pos -> !registry.loadedLinks.contains(pos)).toList());
     }
 
     // Gauges may reuse either cached summary or rebuild it after checking the count.

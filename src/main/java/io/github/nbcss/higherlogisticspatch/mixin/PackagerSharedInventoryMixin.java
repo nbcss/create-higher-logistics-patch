@@ -1,5 +1,6 @@
 package io.github.nbcss.higherlogisticspatch.mixin;
 
+import io.github.nbcss.higherlogisticspatch.ServerConfig;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.simibubi.create.AllBlocks;
@@ -48,6 +49,10 @@ public abstract class PackagerSharedInventoryMixin {
         Level level = self.getLevel();
         if (level == null || level.isClientSide)
             return;
+        if (!ServerConfig.sharedInventoryArrivals()) {
+            SharedArrivalBaselines.markStale();
+            return;
+        }
 
         IdentifiedInventory inventory = targetInventory.getIdentifiedInventory();
         if (inventory == null || inventory.identifier() == null)

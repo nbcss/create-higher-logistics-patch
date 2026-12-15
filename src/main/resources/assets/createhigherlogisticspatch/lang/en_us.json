@@ -1,0 +1,21 @@
+{
+  "createhigherlogisticspatch.configuration.title": "Create: Higher Logistics Patch",
+  "createhigherlogisticspatch.config.patches": "Patches",
+  "createhigherlogisticspatch.config.patches.tooltip": "Turn individual bug-fix patches on or off.",
+  "createhigherlogisticspatch.config.summary_stack_copy": "Copy Stacks in Stock Summary",
+  "createhigherlogisticspatch.config.summary_stack_copy.tooltip": "Stock summaries store a copy of each item stack instead of directly using the container's stack, which could change and make a gauge read 0.",
+  "createhigherlogisticspatch.config.keep_summary_on_inventory_loss": "Keep Stock on Inventory Loss",
+  "createhigherlogisticspatch.config.keep_summary_on_inventory_loss.tooltip": "A packager keeps its last stock reading while its inventory is briefly unavailable.",
+  "createhigherlogisticspatch.config.server_side_arrivals": "Server-Side Arrivals Only",
+  "createhigherlogisticspatch.config.server_side_arrivals.tooltip": "Item arrivals credit promises on the server only to prevent gauges from over-requesting in singleplayer worlds.",
+  "createhigherlogisticspatch.config.shared_inventory_arrivals": "Shared Inventory Arrivals",
+  "createhigherlogisticspatch.config.shared_inventory_arrivals.tooltip": "Arrivals into an inventory shared by several packagers credit the network's promises only once.",
+  "createhigherlogisticspatch.config.multi_packager_orders": "Multi-Packager Orders",
+  "createhigherlogisticspatch.config.multi_packager_orders.tooltip": "An order listing the same item in several entries is split across packagers by their actual stock, instead of all going to the first one.",
+  "createhigherlogisticspatch.config.storage_reload": "Storage Reload",
+  "createhigherlogisticspatch.config.storage_reload.tooltip": "Gauges wait while any stock link of their network is missing from the stock summary, instead of over-requesting. With minor performance impact.",
+  "createhigherlogisticspatch.config.fast_ingredient_resolve": "Fast Ingredient Resolve",
+  "createhigherlogisticspatch.config.fast_ingredient_resolve.tooltip": "The Stock Keeper resolves recipe ingredient amounts in batches, fixing a freeze with huge or infinite stock.",
+  "createhigherlogisticspatch.config.max_craftable_overflow": "Craftable Amount Overflow",
+  "createhigherlogisticspatch.config.max_craftable_overflow.tooltip": "The Stock Keeper's craftable amount saturates instead of overflowing to a negative number with huge or infinite stock."
+}
