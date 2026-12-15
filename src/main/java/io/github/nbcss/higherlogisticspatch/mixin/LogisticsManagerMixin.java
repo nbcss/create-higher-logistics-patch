@@ -1,7 +1,9 @@
 package io.github.nbcss.higherlogisticspatch.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.simibubi.create.content.logistics.packager.IdentifiedInventory;
 import com.simibubi.create.content.logistics.packager.InventorySummary;
 import com.simibubi.create.content.logistics.packager.PackagerBlockEntity;
@@ -9,6 +11,8 @@ import com.simibubi.create.content.logistics.packager.PackagingRequest;
 import com.simibubi.create.content.logistics.packagerLink.LogisticallyLinkedBehaviour;
 import com.simibubi.create.content.logistics.packagerLink.LogisticsManager;
 import com.simibubi.create.content.logistics.stockTicker.PackageOrderWithCrafts;
+import io.github.nbcss.higherlogisticspatch.helper.LinkCoverage;
+import io.github.nbcss.higherlogisticspatch.helper.SummaryAvailability;
 import net.createmod.catnip.data.Pair;
 import net.minecraft.world.item.ItemStack;
 import org.apache.commons.lang3.mutable.MutableBoolean;
@@ -18,14 +22,25 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.Collection;
 import java.util.IdentityHashMap;
 import java.util.Map;
+import java.util.UUID;
 
 /**
  * Bug Fix: https://github.com/Creators-of-Create/Create/issues/10054
  */
 @Mixin(value = LogisticsManager.class, remap = false)
 public abstract class LogisticsManagerMixin {
+    @ModifyExpressionValue(method = "createSummaryOfNetwork", at = @At(value = "INVOKE",
+        target = "Lcom/simibubi/create/content/logistics/packagerLink/LogisticallyLinkedBehaviour;"
+            + "getAllPresent(Ljava/util/UUID;Z)Ljava/util/Collection;"))
+    private static Collection<LogisticallyLinkedBehaviour> hlp$stampCoverage(
+            Collection<LogisticallyLinkedBehaviour> links, UUID network, @Local InventorySummary summary) {
+        ((SummaryAvailability) summary).hlp$setAvailability(LinkCoverage.snapshot(network, links));
+        return links;
+    }
+
     @Unique
     private static final ThreadLocal<Map<PackagerBlockEntity, InventorySummary>> hlp$ledger = new ThreadLocal<>();
 
