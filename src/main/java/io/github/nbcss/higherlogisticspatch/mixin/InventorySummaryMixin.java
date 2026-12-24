@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 /**
  * Bug Fix: https://github.com/Creators-of-Create/Create/pull/10496
  */
-@Mixin(value = InventorySummary.class, remap = false)
+@Mixin(value = InventorySummary.class, remap = false, priority = 1500)
 public class InventorySummaryMixin implements SummaryAvailability {
     @Unique
     private NetworkAvailability hlp$availability = NetworkAvailability.UNKNOWN;
